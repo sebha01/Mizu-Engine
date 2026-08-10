@@ -22,8 +22,7 @@ uniform vec3 lightPos;
 // Gets the position of the camera from the main function
 uniform vec3 camPos;
 
-
-void main()
+vec4 pointLight()
 {
 	// ambient lighting
 	float ambient = 0.20f;
@@ -40,6 +39,11 @@ void main()
 	float specAmount = pow(max(dot(viewDirection, reflectionDirection), 0.0f), 8);
 	float specular = specAmount * specularLight;
 
+	return texture(tex0, texCoord) * lightColour * (diffuse + ambient + specular);
+}
+
+void main()
+{
 	// outputs final color
-	FragColor = texture(tex0, texCoord) * lightColour * (diffuse + ambient + specular);
+	FragColor = pointLight();
 }
